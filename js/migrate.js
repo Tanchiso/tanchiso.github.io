@@ -1,8 +1,8 @@
-/* Chuyển Tân Chi Số sang địa chỉ mới https://tanchi.github.io/ và mang theo dữ liệu lưu trên máy.
+/* Chuyển Tân Chi Số sang địa chỉ mới https://tanchiso.github.io/ và mang theo dữ liệu lưu trên máy.
    Dữ liệu chỉ đi giữa hai cửa sổ của chính người dùng (postMessage, kiểm tra nguồn gốc), không qua máy chủ. */
 (function(){
 'use strict';
-const NEW_ORIGIN='https://tanchi.github.io',NEW_URL=NEW_ORIGIN+'/';
+const NEW_ORIGIN='https://tanchiso.github.io',NEW_URL=NEW_ORIGIN+'/';
 const OLD_ORIGIN='https://mrkingvn.github.io';
 const KEEP=k=>/^(tanchi-|vps-|tcx_)/.test(k)&&k!=='vps-da-chuyen';
 const here=location.origin;
@@ -21,7 +21,7 @@ if(isOld){
   const show=()=>{
     const b=document.createElement('div');b.id='mig-bar';
     b.style.cssText='position:fixed;left:0;right:0;top:0;z-index:9999;background:#B3121C;color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font:14px/1.4 "Be Vietnam Pro",system-ui,sans-serif;box-shadow:0 2px 10px #0004';
-    b.innerHTML=`<span style="flex:1;min-width:220px"><b>Tân Chi Số đã chuyển sang địa chỉ mới: tanchi.github.io</b><br>${done?'Dữ liệu trên máy này đã được chuyển. Hãy dùng địa chỉ mới.':'Bấm nút bên phải để mở địa chỉ mới và mang theo dữ liệu đang lưu trên máy này (việc cần làm, sổ tay, danh bạ, cài đặt…).'}</span>
+    b.innerHTML=`<span style="flex:1;min-width:220px"><b>Tân Chi Số đã chuyển sang địa chỉ mới: tanchiso.github.io</b><br>${done?'Dữ liệu trên máy này đã được chuyển. Hãy dùng địa chỉ mới.':'Bấm nút bên phải để mở địa chỉ mới và mang theo dữ liệu đang lưu trên máy này (việc cần làm, sổ tay, danh bạ, cài đặt…).'}</span>
       <button type="button" id="mig-go" style="background:#F6CD52;color:#5a0a10;border:0;border-radius:8px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer">${done?'Mở địa chỉ mới':'Chuyển sang, mang theo dữ liệu'}</button>`;
     document.body.append(b);document.body.style.paddingTop=b.offsetHeight+'px';
     const st=t=>{b.querySelector('span').innerHTML='<b>'+t+'</b>'};
@@ -33,7 +33,7 @@ if(isOld){
       const on=e=>{if(e.origin!==NEW_ORIGIN||e.source!==w)return;
         if(e.data&&e.data.t==='vps-ready')w.postMessage({t:'vps-data',v:1,data:dump()},NEW_ORIGIN);
         if(e.data&&e.data.t==='vps-ok'){removeEventListener('message',on);try{localStorage.setItem('vps-da-chuyen','1')}catch(x){}
-          done=true;b.querySelector('#mig-go').textContent='Mở địa chỉ mới';st('Đã chuyển '+e.data.n+' mục dữ liệu. Từ nay hãy dùng địa chỉ tanchi.github.io (cài lại app ra màn hình chính nếu cần).')}};
+          done=true;b.querySelector('#mig-go').textContent='Mở địa chỉ mới';st('Đã chuyển '+e.data.n+' mục dữ liệu. Từ nay hãy dùng địa chỉ tanchiso.github.io (cài lại app ra màn hình chính nếu cần).')}};
       addEventListener('message',on)};
   };
   if(document.body)show();else addEventListener('DOMContentLoaded',show);
