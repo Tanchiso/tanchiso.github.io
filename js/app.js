@@ -24,6 +24,7 @@ TC.cat('work','Công việc','check','Việc cần làm, lịch, ghi chú, danh 
 TC.cat('fin','Tài chính','money','Hoá đơn, đề nghị thanh toán, VietQR, thuế TNCN');
 TC.cat('util','Tiện ích','tool','Chuyển font TCVN3/VNI, ảnh thẻ, nén ảnh, ZIP');
 TC.cat('share','Lưu trữ, chia sẻ & in','folder','Tài liệu, chữ ký & con dấu, in nhãn, in ấn');
+TC.cat('phongthuy','Lịch & Phong thuỷ','cal','Lịch âm, ngày giờ tốt, hướng nhà, bàn làm việc, tuổi, mệnh');
 const CATS=Object.keys(TC.cats);
 const byId=id=>TC.tools.find(t=>t.id===id);
 TC.go=id=>{location.hash=byId(id)?'t-'+id:id};
